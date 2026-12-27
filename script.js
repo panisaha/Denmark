@@ -112,6 +112,11 @@ function escapeHTML(value) {
 }
 
 function init() {
+  if (!selectedTableId && state.tables.length) {
+    selectedTableId = state.tables[0].id;
+    selectedColorId = state.tables[0].colors[0]?.id || null;
+  }
+
   $("todayLabel").textContent =
     today.toLocaleDateString("en-US", {
       weekday: "long",
@@ -232,12 +237,11 @@ function renderCalendar() {
     calendar.appendChild(heading);
   });
 
-  const firstWeekday =
-    (new Date(
-      currentMonth.getFullYear(),
-      currentMonth.getMonth(),
-      1
-    ).getDay() + 1) % 7;
+  const firstWeekday = new Date(
+    currentMonth.getFullYear(),
+    currentMonth.getMonth(),
+    1
+  ).getDay();
 
   const daysInMonth = new Date(
     currentMonth.getFullYear(),
