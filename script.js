@@ -181,6 +181,9 @@ function render() {
 
   renderCalendar();
   renderPalette();
+  renderCalendar();
+renderPalette();
+renderColorLegend();
 }
 
 function renderTableList() {
