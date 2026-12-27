@@ -22,6 +22,7 @@ let currentMonth = new Date(
 
 let selectedTableId = null;
 let selectedColorId = null;
+let pendingDay = null;
 
 let state = loadState();
 
