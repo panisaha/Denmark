@@ -125,3 +125,13 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   display: inline-block;
   flex-shrink: 0;
 }
+
+.clear-option {
+  display: inline-grid;
+  place-items: center;
+  border: 1px dashed #9b858c;
+  background: #fff !important;
+  color: #8e7c80;
+  font-size: 24px;
+  line-height: 1;
+}
