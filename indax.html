@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#35101e">
+  <title>Daymark</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daymark home"><span class="brand-icon">✦</span> daymark</a>
+      <button class="button button-primary full" id="newTableBtn">＋ New table</button>
+      <p class="side-heading">YOUR TABLES</p>
+      <nav id="tableList" class="table-list" aria-label="Your tables"></nav>
+      <p class="side-hint">Your tables are saved in this browser.</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <span class="today" id="todayLabel"></span>
+        <button class="button button-quiet" id="editTableBtn">Edit table</button>
+      </header>
+
+      <section id="emptyState" class="empty-state" hidden>
+        <div class="empty-symbol">▦</div>
+        <h1>Your first table starts here</h1>
+        <p>Create a table, give it a name, and choose colors for your days.</p>
+        <button class="button button-primary" id="createFirstBtn">Create a table</button>
+      </section>
+
+      <section id="workspace" hidden>
+        <div class="intro">
+          <p class="eyebrow">MONTHLY COLOR TRACKER</p>
+          <h1 id="tableTitle">My table</h1>
+          <p class="subtitle">Choose a color, then select any day to paint it.</p>
+        </div>
+
+        <section class="panel">
+          <div class="month-header">
+            <div>
+              <p class="eyebrow">MONTHLY VIEW</p>
+              <h2 id="monthLabel"></h2>
+            </div>
+            <div class="month-nav">
+              <button class="icon-button" id="prevMonth" aria-label="Previous month">‹</button>
+              <button class="icon-button" id="nextMonth" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="calendar" id="calendar" aria-label="Monthly calendar"></div>
+          <div class="legend-heading">
+            <div>
+              <h3>My colors</h3>
+              <p>Pick one color, then tap a date.</p>
+            </div>
+            <button class="button button-small button-outline" id="manageColorsBtn">Manage colors</button>
+          </div>
+          <div class="palette" id="palette"></div>
+          <div class="selected-color" id="selectedColorInfo">No color selected</div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-x" id="closeModal" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+</body>
+</html>
