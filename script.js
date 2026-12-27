@@ -3,13 +3,13 @@ const STORAGE_KEY = "daymark_color_tables_v1";
 const $ = id => document.getElementById(id);
 
 const WEEKDAYS = [
-  "شنبه",
-  "یکشنبه",
-  "دوشنبه",
-  "سه‌شنبه",
-  "چهارشنبه",
-  "پنجشنبه",
-  "جمعه"
+  "Sun",
+  "Mon",
+  "Tue",
+  "Wed",
+  "Thu",
+  "Fri",
+  "Sat"
 ];
 
 const today = new Date();
@@ -293,6 +293,7 @@ function renderCalendar() {
 button.addEventListener("click", () => {
   pendingDay = day;
   renderPalette();
+  $("palette").scrollIntoView({ behavior: "smooth", block: "center" });
 });
     }
 
@@ -480,20 +481,32 @@ function editTable() {
   });
 
   $("deleteTableBtn").addEventListener("click", () => {
-    if (!confirm(`Delete "${table.name}" and all its color marks? This cannot be undone.`)) {
-      return;
-    }
+    openModal(`
+      <h2 id="modalTitle">Delete table?</h2>
+      <p class="helper">Are you sure you want to delete “${escapeHTML(table.name)}” and all its color marks? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="button button-outline" id="cancelDeleteBtn" type="button">Cancel</button>
+        <button class="button danger" id="confirmDeleteBtn" type="button">Delete table</button>
+      </div>
+    `);
 
-    state.tables = state.tables.filter(
-      item => item.id !== table.id
-    );
+    $("cancelDeleteBtn").addEventListener("click", () => {
+      editTable();
+    });
 
-    selectedTableId = state.tables[0]?.id || null;
-    selectedColorId = activeTable()?.colors[0]?.id || null;
+    $("confirmDeleteBtn").addEventListener("click", () => {
+      state.tables = state.tables.filter(
+        item => item.id !== table.id
+      );
 
-    persist();
-    closeModal();
-    render();
+      selectedTableId = state.tables[0]?.id || null;
+      selectedColorId = activeTable()?.colors[0]?.id || null;
+      pendingDay = null;
+
+      persist();
+      closeModal();
+      render();
+    });
   });
 }
 
