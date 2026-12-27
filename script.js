@@ -309,6 +309,29 @@ function renderPalette() {
 
   const palette = $("palette");
   palette.innerHTML = "";
+  palette.hidden = pendingDay === null;
+
+  if (pendingDay === null) {
+    $("selectedColorInfo").textContent = "";
+    return;
+  }
+
+  const clearButton = document.createElement("button");
+  clearButton.className = "color-option clear-option";
+  clearButton.type = "button";
+  clearButton.textContent = "×";
+  clearButton.setAttribute("aria-label", "Clear this day's color");
+  clearButton.title = "Clear color";
+  clearButton.addEventListener("click", () => {
+    const marks = monthMarks(table);
+    delete marks[String(pendingDay)];
+    pendingDay = null;
+    persist();
+    renderCalendar();
+    renderPalette();
+    renderColorLegend();
+  });
+  palette.appendChild(clearButton);
 
   table.colors.forEach(color => {
     const button = document.createElement("button");
