@@ -292,10 +292,10 @@ function renderCalendar() {
         button.classList.add("is-today");
       }
 
-      button.addEventListener("click", () => {
-        paintDay(day);
-      });
-    }
+button.addEventListener("click", () => {
+  pendingDay = day;
+  renderPalette();
+});
 
     calendar.appendChild(button);
   }
