@@ -586,6 +586,8 @@ function renderColorEditor() {
       `).join("")}
     </div>
 
+    <p class="form-error" id="colorValidationError" role="alert" hidden></p>
+
     <div class="modal-actions">
       <button class="button button-outline" id="addColorBtn">
         ＋ Add color
@@ -643,7 +645,9 @@ function renderColorEditor() {
       const hex = row.querySelector(".color-hex").value.trim();
 
       if (!/^#[0-9a-fA-F]{6}$/.test(hex)) {
-        alert("Please enter a valid HEX color, for example #000000.");
+        const errorMessage = $("colorValidationError");
+        errorMessage.textContent = "Please enter a valid HEX color, for example #000000.";
+        errorMessage.hidden = false;
         row.querySelector(".color-hex").focus();
         return;
       }
