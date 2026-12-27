@@ -58,6 +58,13 @@ function loadState() {
     );
 
     if (saved && Array.isArray(saved.tables)) {
+      saved.tables = saved.tables
+        .filter(table => table && table.id && table.name)
+        .map(table => ({
+          ...table,
+          colors: Array.isArray(table.colors) ? table.colors : defaultColors(),
+          months: table.months && typeof table.months === "object" ? table.months : {}
+        }));
       return saved;
     }
   } catch (error) {
@@ -193,6 +200,14 @@ function renderTableList() {
   const nav = $("tableList");
 
   nav.innerHTML = "";
+
+  if (!state.tables.length) {
+    const empty = document.createElement("p");
+    empty.className = "side-hint";
+    empty.textContent = "No tables yet. Select “New table” to create one.";
+    nav.appendChild(empty);
+    return;
+  }
 
   state.tables.forEach(table => {
     const button = document.createElement("button");
@@ -431,15 +446,25 @@ function createTable() {
   openModal(`
     <h2 id="modalTitle">Create a table</h2>
     <p class="helper">Give this monthly color tracker its own name. You can rename it later.</p>
-    <label for="newTableName">Table name</label>
-    <input id="newTableName" maxlength="45" placeholder="For example: Reading tracker">
-    <div class="modal-actions"><span></span><button class="button button-primary" id="createTableSave">Create table</button></div>
+    <form id="newTableForm">
+      <label for="newTableName">Table name</label>
+      <input id="newTableName" maxlength="45" placeholder="For example: Reading tracker" required>
+      <div class="modal-actions">
+        <span></span>
+        <button class="button button-primary" type="submit">Create table</button>
+      </div>
+    </form>
   `);
 
-  $("createTableSave").addEventListener("click", () => {
-    const name = $("newTableName").value.trim();
+  const form = $("newTableForm");
+  const nameInput = $("newTableName");
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = nameInput.value.trim();
+
     if (!name) {
-      $("newTableName").focus();
+      nameInput.focus();
       return;
     }
 
@@ -447,13 +472,14 @@ function createTable() {
     state.tables.push(table);
     selectedTableId = table.id;
     selectedColorId = table.colors[0]?.id || null;
+    pendingDay = null;
 
-    persist();
     closeModal();
     render();
+    persist();
   });
 
-  $("newTableName").focus();
+  nameInput.focus();
 }
 
 function editTable() {
