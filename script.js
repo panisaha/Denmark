@@ -181,9 +181,7 @@ function render() {
 
   renderCalendar();
   renderPalette();
-  renderCalendar();
-renderPalette();
-renderColorLegend();
+  renderColorLegend();
 }
 
 function renderTableList() {
@@ -332,6 +330,7 @@ function renderPalette() {
         pendingDay = null;
         persist();
         renderCalendar();
+        renderColorLegend();
       }
 
       renderPalette();
