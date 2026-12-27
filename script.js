@@ -294,6 +294,7 @@ button.addEventListener("click", () => {
   pendingDay = day;
   renderPalette();
 });
+    }
 
     calendar.appendChild(button);
   }
