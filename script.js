@@ -340,6 +340,31 @@ function renderPalette() {
   $("selectedColorInfo").textContent = "";
 }
 
+function renderColorLegend() {
+  const table = activeTable();
+  if (!table) return;
+
+  const legend = $("colorLegend");
+  legend.innerHTML = "";
+
+  table.colors.forEach(color => {
+    const item = document.createElement("div");
+    item.className = "legend-item";
+
+    const circle = document.createElement("span");
+    circle.className = "legend-circle";
+    circle.style.backgroundColor = color.hex;
+
+    const name = document.createElement("span");
+    name.textContent = color.name;
+
+    item.appendChild(circle);
+    item.appendChild(name);
+
+    legend.appendChild(item);
+  });
+}
+
 function paintDay(day) {
   const table = activeTable();
 
