@@ -302,43 +302,41 @@ function renderCalendar() {
 
 function renderPalette() {
   const table = activeTable();
-
   if (!table) return;
 
   const palette = $("palette");
-
   palette.innerHTML = "";
 
   table.colors.forEach(color => {
     const button = document.createElement("button");
 
-    button.className =
-      "color-option" +
-      (color.id === selectedColorId ? " selected" : "");
-
+    button.className = "color-option";
     button.style.backgroundColor = color.hex;
-    button.title = `${color.name} (${color.hex})`;
 
     button.setAttribute(
       "aria-label",
-      `Select ${color.name}, ${color.hex}`
+      `Select ${color.name}`
     );
 
     button.addEventListener("click", () => {
       selectedColorId = color.id;
+
+      if (pendingDay !== null) {
+        const marks = monthMarks(table);
+        marks[String(pendingDay)] = color.id;
+
+        pendingDay = null;
+        persist();
+        renderCalendar();
+      }
+
       renderPalette();
     });
 
     palette.appendChild(button);
   });
 
-  const selected = table.colors.find(
-    color => color.id === selectedColorId
-  );
-
-  $("selectedColorInfo").textContent = selected
-    ? `Selected: ${selected.name} · ${selected.hex}`
-    : "Choose a color, then select a day.";
+  $("selectedColorInfo").textContent = "";
 }
 
 function paintDay(day) {
